@@ -1,0 +1,18 @@
+# Machine-specific shortcut (regenerate locally via build.ps1)
+*.lnk
+
+# Build artifacts / temporary outputs
+*.dll
+*.exe
+*.pdb
+bin/
+obj/
+*.tmp
+*.log
+
+# OS / editor files
+Thumbs.db
+desktop.ini
+.DS_Store
+.vs/
+.vscode/
