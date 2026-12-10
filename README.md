@@ -21,10 +21,10 @@ Aplikasi desktop **Task Manager** bergaya Windows 11 Fluent Dark Mode berbasis *
 1. Klik tombol **`<> Code`** → **`Download ZIP`** (atau [unduh langsung ZIP `main`](https://github.com/AbdulFattah105-NE/task-manager-pro-win11/archive/refs/heads/main.zip)).
 2. *(Disarankan di Windows 11)* Klik kanan file `.zip` hasil unduhan → **Properties** → centang **Unblock** (jika ada) → **Apply** → **OK**.
 3. **Ekstrak** file ZIP (`Extract All...`) — **jangan** dijalankan langsung dari dalam ZIP dan **jangan** memisahkan folder `src/`.
-4. Buka folder hasil ekstrak, lalu klik dua kali **`Buka-TaskManager-Pro`** (*Windows Batch File*, ikon roda gigi).
+4. Buka folder hasil ekstrak, lalu klik dua kali shortcut **`Task Manager Pro`** (atau **`Buka-TaskManager-Pro`** jika langsung lewat file batch).
    - **Tunggu ~1–2 detik** saat pertama dibuka (aplikasi dikompilasi dulu di memori).
    - *(Jika muncul Windows SmartScreen, klik **More info** → **Run anyway**.)*
-   - *(Catatan: file shortcut ikon biru `Task Manager Pro` sengaja tidak dimasukkan ke ZIP karena menyimpan path folder spesifik tiap PC. Klik dua kali **`Buat-Shortcut`** sekali untuk membuatnya otomatis di PC kamu!)*
+   - *(Opsional: klik dua kali **`Buat-Shortcut`** jika ingin mengganti ikon shortcut ke ikon kustom `TaskManagerPro.ico` sesuai path lokal PC kamu.)*
 
 > **Jika file `.bat` tetap diblokir Smart App Control / antivirus:** klik kanan area kosong di dalam folder hasil ekstrak → **Open in Terminal**, lalu jalankan:
 > ```powershell
@@ -54,7 +54,9 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
 TaskManagerPro/
 ├── src/                      # Source code C# WPF (Telemetry, PowerManager, Fluent UI, Views)
 ├── TaskManagerPro.ps1        # Launcher utama (compile C# WPF in-memory)
-├── Buka-TaskManager-Pro.bat  # Shortcut .bat portabel (%~dp0)
+├── Task Manager Pro.lnk      # Shortcut Windows portabel (relative path)
+├── Buka-TaskManager-Pro.bat  # Launcher .bat portabel (%~dp0)
+├── Buat-Shortcut.bat         # Opsional: regenerasi shortcut dengan ikon kustom .ico
 ├── build.ps1                 # Validasi kompilasi, generator ikon & shortcut .lnk
 ├── TaskManagerPro.ico        # Ikon aplikasi
 └── app.manifest              # Manifest aplikasi Windows

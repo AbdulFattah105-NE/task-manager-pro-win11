@@ -1,5 +1,6 @@
-# Machine-specific shortcut (regenerate locally via build.ps1)
+# Ignore other machine-specific shortcuts, but keep the portable app shortcut
 *.lnk
+!Task Manager Pro.lnk
 
 # Build artifacts / temporary outputs
 *.dll
