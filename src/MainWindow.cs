@@ -28,6 +28,7 @@ namespace TaskManagerPro
         private Border _rootFrame;
         private ColumnDefinition _navCol;
         private bool _navCollapsed = false;
+        private Border _watermarkBadge;
         private readonly Dictionary<string, NavItem> _navItems = new Dictionary<string, NavItem>();
         private string _activePage = "Performance";
 
@@ -220,6 +221,31 @@ namespace TaskManagerPro
             });
 
             AddNavItem(navStack, "Power", "\uE945", "Power Change", Theme.C_PowerWarn);
+
+            // Subtle developer watermark below Power Change
+            TextBlock wmText = new TextBlock
+            {
+                FontSize = 11,
+                FontFamily = Theme.UiFont,
+                TextAlignment = TextAlignment.Center,
+                HorizontalAlignment = HorizontalAlignment.Center,
+                TextTrimming = TextTrimming.CharacterEllipsis
+            };
+            wmText.Inlines.Add(new System.Windows.Documents.Run("dev by ") { Foreground = Theme.Brush(Color.FromRgb(0x78, 0x82, 0x8E)) });
+            wmText.Inlines.Add(new System.Windows.Documents.Run("Abdul Fattah") { Foreground = Theme.Brush(Color.FromRgb(0x9C, 0xCA, 0xE8)), FontWeight = FontWeights.SemiBold });
+
+            _watermarkBadge = new Border
+            {
+                Background = Theme.Brush(Color.FromRgb(0x1B, 0x1D, 0x20)),
+                BorderBrush = Theme.Brush(Color.FromRgb(0x2E, 0x33, 0x3A)),
+                BorderThickness = new Thickness(1),
+                CornerRadius = new CornerRadius(6),
+                Margin = new Thickness(8, 14, 8, 0),
+                Padding = new Thickness(8, 6, 8, 6),
+                IsHitTestVisible = false,
+                Child = wmText
+            };
+            navStack.Children.Add(_watermarkBadge);
 
             Grid.SetRow(navStack, 1);
             navRail.Children.Add(navStack);
@@ -422,6 +448,8 @@ namespace TaskManagerPro
             _navCol.Width = new GridLength(_navCollapsed ? 52 : 202);
             foreach (NavItem item in _navItems.Values)
                 item.Label.Visibility = _navCollapsed ? Visibility.Collapsed : Visibility.Visible;
+            if (_watermarkBadge != null)
+                _watermarkBadge.Visibility = _navCollapsed ? Visibility.Collapsed : Visibility.Visible;
         }
 
         private void BuildViews()

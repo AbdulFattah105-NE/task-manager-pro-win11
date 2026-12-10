@@ -19,9 +19,17 @@ Aplikasi desktop **Task Manager** bergaya Windows 11 Fluent Dark Mode berbasis *
 
 ### Cara 1 — Download ZIP (paling mudah, tanpa Git)
 1. Klik tombol **`<> Code`** → **`Download ZIP`** (atau [unduh langsung ZIP `main`](https://github.com/AbdulFattah105-NE/task-manager-pro-win11/archive/refs/heads/main.zip)).
-2. **Ekstrak** file ZIP (`Extract All...`) — jangan dijalankan langsung dari dalam ZIP.
-3. Buka folder hasil ekstrak, lalu klik dua kali **`Buka-TaskManager-Pro.bat`**.
-   *(Jika muncul Windows SmartScreen, klik **More info** → **Run anyway**.)*
+2. *(Disarankan di Windows 11)* Klik kanan file `.zip` hasil unduhan → **Properties** → centang **Unblock** (jika ada) → **Apply** → **OK**.
+3. **Ekstrak** file ZIP (`Extract All...`) — **jangan** dijalankan langsung dari dalam ZIP dan **jangan** memisahkan folder `src/`.
+4. Buka folder hasil ekstrak, lalu klik dua kali **`Buka-TaskManager-Pro`** (*Windows Batch File*, ikon roda gigi).
+   - **Tunggu ~1–2 detik** saat pertama dibuka (aplikasi dikompilasi dulu di memori).
+   - *(Jika muncul Windows SmartScreen, klik **More info** → **Run anyway**.)*
+   - *(Catatan: file shortcut ikon biru `Task Manager Pro` sengaja tidak dimasukkan ke ZIP karena menyimpan path folder spesifik tiap PC. Klik dua kali **`Buat-Shortcut`** sekali untuk membuatnya otomatis di PC kamu!)*
+
+> **Jika file `.bat` tetap diblokir Smart App Control / antivirus:** klik kanan area kosong di dalam folder hasil ekstrak → **Open in Terminal**, lalu jalankan:
+> ```powershell
+> powershell.exe -STA -NoProfile -ExecutionPolicy Bypass -File .\TaskManagerPro.ps1
+> ```
 
 ### Cara 2 — Git Clone
 ```powershell

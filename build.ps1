@@ -147,7 +147,7 @@ Remove-Item $tmpDll -Force -ErrorAction SilentlyContinue
 Write-Host "3. Creating Smart-App-Control-safe launcher .bat and shortcut .lnk..."
 $ps1Path = Join-Path $root "TaskManagerPro.ps1"
 $batPath = Join-Path $root "Buka-TaskManager-Pro.bat"
-"@echo off`r`nstart `"`" /B powershell.exe -STA -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"%~dp0TaskManagerPro.ps1`"`r`n" | Set-Content -Path $batPath -Encoding ASCII
+"@echo off`r`ncd /d `"%~dp0`"`r`nstart `"`" /MIN powershell.exe -STA -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"%~dp0TaskManagerPro.ps1`"`r`n" | Set-Content -Path $batPath -Encoding ASCII
 
 $lnkPath = Join-Path $root "Task Manager Pro.lnk"
 $ws = New-Object -ComObject WScript.Shell
